@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse sample Utah business opportunities and submit a buyer inquiry and NDA request to Summit Ridge Business Brokers.">
+  <title>Summit Ridge Business Brokers | Utah Business Opportunities</title>
+
+  <!-- Bootstrap 5 supplies the responsive grid, table utilities, and mobile navigation. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17324d;
+      --navy-deep: #10263a;
+      --gold: #d7a94b;
+      --cream: #f6f4ef;
+      --ink: #243342;
+      --muted: #536273;
+      --line: #d9e0e5;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body { margin: 0; color: var(--ink); background: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1rem; line-height: 1.65; }
+    a { color: #174f7a; }
+    a:hover { color: var(--navy-deep); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 3px;
+    }
+    .navbar { background: var(--navy-deep); }
+    .navbar-brand { color: #fff; font-weight: 750; letter-spacing: .01em; }
+    .navbar-brand:hover, .navbar-brand:focus { color: #fff; }
+    .brand-mark { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-right: .55rem; border: 2px solid var(--gold); border-radius: .35rem; color: var(--gold); font-weight: 800; }
+    .navbar .nav-link { color: #f2f5f7; padding: .6rem .85rem; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: #fff; text-decoration: underline; text-underline-offset: .25rem; }
+    .hero { background: linear-gradient(115deg, rgba(16,38,58,.97), rgba(23,50,77,.91)); color: #fff; padding: clamp(4rem, 8vw, 7rem) 0; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; width: 24rem; height: 24rem; right: -7rem; bottom: -13rem; border: 2rem solid rgba(215,169,75,.13); border-radius: 50%; pointer-events: none; }
+    .eyebrow { color: #f0c76f; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .hero h1 { max-width: 48rem; font-size: clamp(2.35rem, 5vw, 4.25rem); line-height: 1.08; font-weight: 780; letter-spacing: -.035em; }
+    .hero p { max-width: 43rem; color: #e5edf3; font-size: 1.15rem; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #182c3d; font-weight: 750; }
+    .btn-gold:hover { background: #e8bd61; border-color: #e8bd61; color: #10263a; }
+    .btn-outline-light { font-weight: 650; }
+    .section-pad { padding: 4.5rem 0; }
+    .section-kicker { color: #7b5a15; font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .section-title { color: var(--navy-deep); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 780; letter-spacing: -.025em; }
+    .section-intro { max-width: 48rem; color: var(--muted); font-size: 1.08rem; }
+    .listing-section { background: var(--cream); }
+    .filter-panel, .form-panel { background: #fff; border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1rem, 2.5vw, 1.5rem); }
+    .table-wrap { border: 1px solid var(--line); border-radius: .7rem; background: #fff; overflow: hidden; }
+    .table { margin-bottom: 0; vertical-align: middle; }
+    .table thead th { background: var(--navy); color: #fff; white-space: nowrap; font-size: .9rem; }
+    .table td { min-width: 8rem; }
+    .table td:first-child { min-width: 13rem; }
+    .listing-name { color: var(--navy); font-weight: 750; }
+    .listing-type { display: inline-block; border-radius: 99rem; padding: .15rem .6rem; background: #edf2f5; color: #24445f; font-size: .78rem; font-weight: 750; }
+    .price { color: var(--navy-deep); font-weight: 800; white-space: nowrap; }
+    .process-panel { background: #fff; border: 1px solid var(--line); border-radius: .8rem; padding: 1.5rem; height: 100%; }
+    .step-number { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; margin-bottom: .85rem; }
+    .updates { background: #eef3f6; }
+    .notice { border-left: 4px solid var(--gold); background: #fff; padding: 1.25rem 1.4rem; border-radius: .35rem; box-shadow: 0 .25rem .8rem rgba(16,38,58,.04); }
+    .contact-box { background: var(--navy); color: #fff; border-radius: .8rem; padding: clamp(1.5rem, 4vw, 2.5rem); }
+    .contact-box p { color: #e2eaf0; }
+    .contact-box a { color: #ffe0a0; }
+    .form-text { color: var(--muted); }
+    .required-note { font-size: .9rem; color: var(--muted); }
+    .success-panel { border: 2px solid #276749; background: #f0fff4; color: #174b32; border-radius: .65rem; padding: 1.25rem; }
+    .success-panel h3 { font-size: 1.15rem; font-weight: 800; }
+    .summary-list { padding-left: 1.2rem; margin-bottom: 0; }
+    footer { background: var(--navy-deep); color: #e4ebf0; padding: 2rem 0; }
+    footer a { color: #ffe0a0; }
+    .footer-small { color: #c6d1da; font-size: .9rem; }
+    .skip-link { position: absolute; left: .75rem; top: -5rem; z-index: 2000; padding: .65rem 1rem; background: #fff; color: #10263a; border: 2px solid var(--gold); }
+    .skip-link:focus { top: .75rem; }
+    @media (max-width: 575.98px) {
+      .section-pad { padding: 3.25rem 0; }
+      .hero .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- PRIMARY NAVIGATION: links move to sections on this single page. -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home" aria-label="Summit Ridge Business Brokers home">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span>Summit Ridge <span class="d-block fw-normal small">Business Brokers</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- HERO: retains Draft 1's introduction and explains the improved inquiry route. -->
+    <header class="hero" id="home">
+      <div class="container position-relative" style="z-index: 1;">
+        <div class="row align-items-center">
+          <div class="col-lg-9">
+            <div class="eyebrow mb-3">Utah business opportunities</div>
+            <h1>Find your next opportunity. Start with a clearer next step.</h1>
+            <p class="mt-4 mb-4">Summit Ridge Business Brokers connects prospective buyers with owners who are considering a sale. Search sample opportunities, filter by your interests, and submit a buyer inquiry and NDA request in one place.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-gold btn-lg" href="#listings">Explore business listings</a>
+              <a class="btn btn-outline-light btn-lg" href="#inquiry">Complete buyer inquiry</a>
+            </div>
+            <p class="small mt-3 mb-0">Sample listings are fictional and for demonstration only. No confidential business information is shown.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NEW FEATURE 1: searchable and filterable table. Each row's Inquire button selects that listing in the form. -->
+    <section class="section-pad listing-section" id="listings" aria-labelledby="listings-heading">
+      <div class="container">
+        <div class="section-kicker mb-2">Selected opportunities</div>
+        <h2 class="section-title mb-2" id="listings-heading">Sample businesses for sale</h2>
+        <p class="section-intro mb-4">Search by name or description, then narrow the list by industry, location, or asking price. Select <strong>Inquire</strong> to carry the listing into your buyer inquiry.</p>
+
+        <div class="filter-panel mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-lg-4 col-md-6">
+              <label for="listingSearch" class="form-label fw-semibold">Search listings</label>
+              <input class="form-control" id="listingSearch" type="search" placeholder="Name or keywords">
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <label for="industryFilter" class="form-label fw-semibold">Industry</label>
+              <select class="form-select" id="industryFilter">
+                <option value="">All industries</option>
+                <option>Home Services</option><option>Food &amp; Beverage</option><option>Manufacturing</option>
+                <option>Professional Services</option><option>Outdoor &amp; Recreation</option><option>Commercial Services</option>
+              </select>
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <label for="locationFilter" class="form-label fw-semibold">Location</label>
+              <select class="form-select" id="locationFilter">
+                <option value="">All locations</option>
+                <option>Northern Utah</option><option>Salt Lake County</option><option>Wasatch Front</option>
+                <option>Utah County</option><option>Central Utah</option><option>Greater Salt Lake</option>
+              </select>
+            </div>
+            <div class="col-lg-2 col-md-6">
+              <label for="priceFilter" class="form-label fw-semibold">Asking price</label>
+              <select class="form-select" id="priceFilter">
+                <option value="">Any price</option>
+                <option value="under750">Under $750K</option>
+                <option value="750to1500">$750K–$1.5M</option>
+                <option value="over1500">Over $1.5M</option>
+              </select>
+            </div>
+            <div class="col-lg-2">
+              <button class="btn btn-outline-secondary w-100" type="button" id="resetFilters">Reset filters</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="resultCount" class="small fw-semibold mb-2" aria-live="polite">Showing 6 sample listings.</p>
+        <div class="table-wrap">
+          <div class="table-responsive">
+            <table class="table table-hover" aria-describedby="listingTableNote">
+              <thead><tr><th scope="col">Business</th><th scope="col">Industry</th><th scope="col">Location</th><th scope="col">Asking price</th><th scope="col">Next step</th></tr></thead>
+              <tbody id="listingTableBody">
+                <!-- JavaScript renders the sample listing rows here from the local data array. -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p id="listingTableNote" class="small text-secondary mt-3 mb-0">All business names, descriptions, locations, and asking prices are fictional placeholders, not actual offerings or valuations.</p>
+        <div id="noResults" class="notice mt-3" hidden>
+          <strong>No listings match those filters.</strong> Try a different industry, location, price range, or search term.
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 2: buyer inquiry/NDA request form with browser-side validation and a submitted-details confirmation. -->
+    <section class="section-pad" id="inquiry" aria-labelledby="inquiry-heading">
+      <div class="container">
+        <div class="section-kicker mb-2">Buyer inquiry</div>
+        <h2 class="section-title mb-2" id="inquiry-heading">Request an NDA and confidential business profile</h2>
+        <p class="section-intro mb-4">Provide the information below so the brokerage team can understand your interest and follow up. Fields marked with * are required.</p>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="form-panel">
+              <div id="formErrorSummary" class="alert alert-danger" role="alert" tabindex="-1" hidden>
+                Please review the highlighted fields and correct the information before submitting.
+              </div>
+              <form id="buyerInquiryForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="buyerName" class="form-label fw-semibold">Full name <span aria-hidden="true">*</span></label>
+                    <input class="form-control" id="buyerName" name="buyerName" autocomplete="name" required minlength="2">
+                    <div class="invalid-feedback">Enter your full name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="buyerEmail" class="form-label fw-semibold">Email address <span aria-hidden="true">*</span></label>
+                    <input class="form-control" id="buyerEmail" name="buyerEmail" type="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="buyerPhone" class="form-label fw-semibold">Phone number <span aria-hidden="true">*</span></label>
+                    <input class="form-control" id="buyerPhone" name="buyerPhone" type="tel" autocomplete="tel" required pattern="[0-9()+.\\-\\s]{7,25}" placeholder="e.g., (801) 555-0100">
+                    <div class="invalid-feedback">Enter a valid phone number (7–25 characters; numbers and common phone symbols).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="listingInterest" class="form-label fw-semibold">Listing of interest <span aria-hidden="true">*</span></label>
+                    <select class="form-select" id="listingInterest" name="listingInterest" required>
+                      <option value="">Choose a listing</option>
+                      <option>Wasatch Peak HVAC Services</option>
+                      <option>Juniper Table Catering</option>
+                      <option>Canyon Precision Fabrication</option>
+                      <option>Redstone Bookkeeping Group</option>
+                      <option>Trailhead Gear &amp; Repair</option>
+                      <option>Silver Basin Facility Care</option>
+                      <option>General inquiry — no specific listing</option>
+                    </select>
+                    <div class="invalid-feedback">Choose the listing you are interested in.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="downPayment" class="form-label fw-semibold">Available cash for down payment (USD) <span aria-hidden="true">*</span></label>
+                    <select class="form-select" id="downPayment" name="downPayment" required>
+                      <option value="">Choose a range</option>
+                      <option>Under $50,000</option>
+                      <option>$50,000–$99,999</option>
+                      <option>$100,000–$249,999</option>
+                      <option>$250,000–$499,999</option>
+                      <option>$500,000–$999,999</option>
+                      <option>$1,000,000 or more</option>
+                      <option>Still evaluating / not sure</option>
+                    </select>
+                    <div class="invalid-feedback">Select a down-payment range or “Still evaluating / not sure.”</div>
+                    <div class="form-text">A range is enough for this initial inquiry. Do not enter account numbers or upload financial documents.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="timeline" class="form-label fw-semibold">Desired purchase timeline <span aria-hidden="true">*</span></label>
+                    <select class="form-select" id="timeline" name="timeline" required>
+                      <option value="">Choose a timeline</option>
+                      <option>As soon as possible (0–3 months)</option>
+                      <option>3–6 months</option>
+                      <option>6–12 months</option>
+                      <option>12+ months</option>
+                      <option>Exploring / no set timeline</option>
+                    </select>
+                    <div class="invalid-feedback">Select your desired timeline.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" id="ndaAcknowledgement" name="ndaAcknowledgement" type="checkbox" required>
+                      <label class="form-check-label" for="ndaAcknowledgement">I acknowledge that confidential business information may require a separate NDA, that I should review any NDA terms before signing, and that submitting this form is a request only—not an executed NDA or a guarantee of access to a confidential profile. <span aria-hidden="true">*</span></label>
+                      <div class="invalid-feedback">You must acknowledge the NDA process to submit this request.</div>
+                    </div>
+                  </div>
+                  <div class="col-12 mt-4 d-flex flex-wrap gap-3 align-items-center">
+                    <button class="btn btn-gold btn-lg" type="submit">Submit buyer inquiry</button>
+                    <span class="required-note">Demo only: submission stays in this browser and is not sent to a broker.</span>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Confirmation is generated locally after successful validation; no backend or email is connected. -->
+              <section id="successMessage" class="success-panel mt-4" aria-live="polite" tabindex="-1" hidden>
+                <h3>Inquiry prepared successfully</h3>
+                <p class="mb-2">Your details passed the browser validation. The demonstration does not transmit or save this inquiry to Summit Ridge.</p>
+                <ul id="submittedSummary" class="summary-list"></ul>
+                <p class="mt-3 mb-0"><strong>Next step:</strong> In a live system, the brokerage team would review this inquiry, follow up if needed, arrange the NDA, and share the confidential business profile only when appropriate.</p>
+              </section>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <aside class="notice mb-4">
+              <h3 class="h5 fw-bold">What happens next?</h3>
+              <ol class="mb-0 ps-3">
+                <li class="mb-2">The broker reviews the buyer's contact details and acquisition readiness.</li>
+                <li class="mb-2">The broker follows up and provides the appropriate NDA for review.</li>
+                <li>After the NDA is completed and reviewed, the broker may provide the confidential business profile.</li>
+              </ol>
+            </aside>
+            <aside class="notice">
+              <h3 class="h5 fw-bold">Privacy reminder</h3>
+              <p class="mb-0">This sample form uses client-side JavaScript only. Do not enter real sensitive or confidential information. A production form would need an approved secure backend, privacy notice, access controls, and retention rules.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT THE PROCESS: preserves Draft 1's audience and three-stage process explanation. -->
+    <section class="section-pad" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-kicker mb-2">About the process</div>
+        <h2 class="section-title mb-3" id="about-heading">A more organized path from interest to information</h2>
+        <p class="section-intro mb-5">The process supports prospective buyers who want to learn more about a listing and brokers or staff who qualify interest and share confidential information appropriately. The form and searchable listing table help gather key details consistently, while a broker still manages the NDA and confidential profile.</p>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="process-panel"><span class="step-number" aria-hidden="true">1</span><h3 class="h5 fw-bold">Find and select a listing</h3><p class="mb-0">Buyers search and filter the sample listing table, then use Inquire to prefill the listing field and avoid re-entering the business name.</p></div></div>
+          <div class="col-md-4"><div class="process-panel"><span class="step-number" aria-hidden="true">2</span><h3 class="h5 fw-bold">Submit consistent buyer details</h3><p class="mb-0">The form validates contact details, down-payment range, timeline, listing interest, and the required NDA-process acknowledgement before showing a confirmation.</p></div></div>
+          <div class="col-md-4"><div class="process-panel"><span class="step-number" aria-hidden="true">3</span><h3 class="h5 fw-bold">Broker follows up on the NDA</h3><p class="mb-0">In a live process, the broker reviews and qualifies the inquiry, arranges the NDA, and provides the confidential profile after the agreement is completed and reviewed.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENT INFORMATION: retains the original confidentiality and process-status guidance. -->
+    <section class="section-pad updates" id="updates" aria-labelledby="updates-heading">
+      <div class="container">
+        <div class="section-kicker mb-2">Current information</div>
+        <h2 class="section-title mb-3" id="updates-heading">What buyers should know</h2>
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6"><div class="notice h-100"><h3 class="h5 fw-bold">An inquiry is not an NDA</h3><p class="mb-0">The acknowledgement confirms that you understand the process. It is not a legal agreement or electronic signature. The broker will provide the applicable NDA separately for review and completion.</p></div></div>
+          <div class="col-lg-6"><div class="notice h-100"><h3 class="h5 fw-bold">Confidential details are shared separately</h3><p class="mb-0">Public listing summaries are intentionally limited. Detailed financials, operating information, and seller-specific materials are not displayed here and may require a completed NDA and broker review.</p></div></div>
+        </div>
+        <p class="text-secondary small mt-4 mb-0"><strong>Demonstration status:</strong> This page shows client-side interactions only. Listings are not live inventory, inquiry data is not transmitted, and no NDA is signed or sent automatically.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT: retains the fictional contact details from Draft 1. -->
+    <section class="section-pad" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-box">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8"><div class="eyebrow mb-2">Start a conversation</div><h2 class="h2 fw-bold mb-3" id="contact-heading">Interested in a business?</h2><p class="mb-0">Use the buyer inquiry form above to organize your request, or contact a broker directly. Include the listing name, a little about your acquisition interests, and the best way to reach you.</p></div>
+            <div class="col-lg-4">
+              <p class="mb-2"><strong>Email</strong><br><a href="mailto:inquiries@summitridge.example">inquiries@summitridge.example</a></p>
+              <p class="mb-0"><strong>Phone</strong><br><a href="tel:+18015550184">(801) 555-0184</a></p>
+              <p class="small mt-3 mb-0">Fictional contact details for this sample website.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: retains navigation and privacy reminder. -->
+  <footer>
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-7"><strong>Summit Ridge Business Brokers</strong><p class="footer-small mb-0">Helping Utah business owners and prospective buyers connect.</p></div>
+        <div class="col-md-5 text-md-end"><a href="#home" class="me-3">Home</a><a href="#about" class="me-3">About</a><a href="#contact">Contact</a></div>
+      </div>
+      <hr class="border-secondary my-3">
+      <p class="footer-small mb-0">© <span id="year">2026</span> Summit Ridge Business Brokers — fictional demonstration site. Please do not submit confidential information through this page.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap bundle powers the responsive navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // LOCAL SAMPLE DATA: fictional businesses used to render, search, and filter the table.
+    const listings = [
+      { name: "Wasatch Peak HVAC Services", industry: "Home Services", location: "Northern Utah", price: 1250000, description: "Heating and cooling service company with recurring maintenance customers and a small field team." },
+      { name: "Juniper Table Catering", industry: "Food & Beverage", location: "Salt Lake County", price: 680000, description: "Catering business serving corporate events, weddings, and community gatherings." },
+      { name: "Canyon Precision Fabrication", industry: "Manufacturing", location: "Wasatch Front", price: 2400000, description: "Specialty fabrication shop with established commercial accounts and room to expand capacity." },
+      { name: "Redstone Bookkeeping Group", industry: "Professional Services", location: "Utah County", price: 540000, description: "Bookkeeping and payroll support firm serving local small businesses on monthly engagements." },
+      { name: "Trailhead Gear & Repair", industry: "Outdoor & Recreation", location: "Central Utah", price: 795000, description: "Outdoor equipment retailer with repair services, seasonal demand, and a local following." },
+      { name: "Silver Basin Facility Care", industry: "Commercial Services", location: "Greater Salt Lake", price: 1050000, description: "Commercial cleaning and facility maintenance provider with recurring contracts." }
+    ];
+
+    const tableBody = document.getElementById("listingTableBody");
+    const searchInput = document.getElementById("listingSearch");
+    const industryFilter = document.getElementById("industryFilter");
+    const locationFilter = document.getElementById("locationFilter");
+    const priceFilter = document.getElementById("priceFilter");
+    const resultCount = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+
+    // Format the fictional asking prices consistently for display.
+    function formatPrice(value) {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+    }
+
+    // NEW: apply all active filters together, then render accessible table rows.
+    function renderListings() {
+      const query = searchInput.value.trim().toLowerCase();
+      const industry = industryFilter.value;
+      const location = locationFilter.value;
+      const priceRange = priceFilter.value;
+
+      const filtered = listings.filter(function (listing) {
+        const searchMatch = !query || (listing.name + " " + listing.industry + " " + listing.location + " " + listing.description).toLowerCase().includes(query);
+        const industryMatch = !industry || listing.industry === industry;
+        const locationMatch = !location || listing.location === location;
+        let priceMatch = true;
+        if (priceRange === "under750") priceMatch = listing.price < 750000;
+        if (priceRange === "750to1500") priceMatch = listing.price >= 750000 && listing.price <= 1500000;
+        if (priceRange === "over1500") priceMatch = listing.price > 1500000;
+        return searchMatch && industryMatch && locationMatch && priceMatch;
+      });
+
+      tableBody.replaceChildren();
+      filtered.forEach(function (listing) {
+        const row = document.createElement("tr");
+        const nameCell = document.createElement("td");
+        const name = document.createElement("div");
+        name.className = "listing-name";
+        name.textContent = listing.name;
+        const description = document.createElement("div");
+        description.className = "small text-secondary mt-1";
+        description.textContent = listing.description;
+        nameCell.append(name, description);
+
+        const industryCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "listing-type";
+        badge.textContent = listing.industry;
+        industryCell.appendChild(badge);
+
+        const locationCell = document.createElement("td");
+        locationCell.textContent = listing.location;
+
+        const priceCell = document.createElement("td");
+        priceCell.className = "price";
+        priceCell.textContent = formatPrice(listing.price);
+
+        const actionCell = document.createElement("td");
+        const inquireButton = document.createElement("button");
+        inquireButton.type = "button";
+        inquireButton.className = "btn btn-sm btn-outline-primary";
+        inquireButton.textContent = "Inquire";
+        inquireButton.setAttribute("aria-label", "Inquire about " + listing.name);
+        inquireButton.addEventListener("click", function () {
+          // NEW: selecting a row carries the exact listing into the inquiry form.
+          document.getElementById("listingInterest").value = listing.name;
+          document.getElementById("inquiry-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(function () { document.getElementById("buyerName").focus({ preventScroll: true }); }, 350);
+        });
+        actionCell.appendChild(inquireButton);
+        row.append(nameCell, industryCell, locationCell, priceCell, actionCell);
+        tableBody.appendChild(row);
+      });
+
+      resultCount.textContent = "Showing " + filtered.length + " of " + listings.length + " sample listings.";
+      noResults.hidden = filtered.length !== 0;
+    }
+
+    // Update table immediately when the user types or changes any filter.
+    searchInput.addEventListener("input", renderListings);
+    [industryFilter, locationFilter, priceFilter].forEach(function (control) {
+      control.addEventListener("change", renderListings);
+    });
+    document.getElementById("resetFilters").addEventListener("click", function () {
+      searchInput.value = "";
+      industryFilter.value = "";
+      locationFilter.value = "";
+      priceFilter.value = "";
+      renderListings();
+      searchInput.focus();
+    });
+
+    // NEW: validate fields in the browser and show a local confirmation summary.
+    const form = document.getElementById("buyerInquiryForm");
+    const errorSummary = document.getElementById("formErrorSummary");
+    const successMessage = document.getElementById("successMessage");
+    const submittedSummary = document.getElementById("submittedSummary");
+
+    function addSummaryItem(label, value) {
+      const item = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+      item.append(strong, document.createTextNode(value));
+      submittedSummary.appendChild(item);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      successMessage.hidden = true;
+      errorSummary.hidden = true;
+
+      // Use the browser's constraint validation plus Bootstrap's visible invalid states.
+      form.classList.add("was-validated");
+      const phone = document.getElementById("buyerPhone");
+      phone.setCustomValidity("");
+      if (phone.value.trim() && !/^[0-9()+.\-\s]{7,25}$/.test(phone.value.trim())) {
+        phone.setCustomValidity("Enter a valid phone number.");
+      }
+
+      if (!form.checkValidity()) {
+        errorSummary.hidden = false;
+        errorSummary.focus();
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const values = {
+        name: document.getElementById("buyerName").value.trim(),
+        email: document.getElementById("buyerEmail").value.trim(),
+        phone: phone.value.trim(),
+        listing: document.getElementById("listingInterest").value,
+        downPayment: document.getElementById("downPayment").value,
+        timeline: document.getElementById("timeline").value,
+        acknowledgement: document.getElementById("ndaAcknowledgement").checked
+      };
+
+      submittedSummary.replaceChildren();
+      addSummaryItem("Name", values.name);
+      addSummaryItem("Email", values.email);
+      addSummaryItem("Phone", values.phone);
+      addSummaryItem("Listing of interest", values.listing);
+      addSummaryItem("Available down-payment cash", values.downPayment);
+      addSummaryItem("Desired timeline", values.timeline);
+      addSummaryItem("NDA-process acknowledgement", values.acknowledgement ? "Acknowledged" : "Not acknowledged");
+
+      successMessage.hidden = false;
+      successMessage.focus();
+    });
+
+    // Keep the footer year current and close the mobile navigation after a section link is selected.
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll("#mainNav .nav-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const nav = document.getElementById("mainNav");
+        if (nav.classList.contains("show") && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(nav).hide();
+        }
+      });
+    });
+
+    // Initial render displays all six sample listings.
+    renderListings();
+  </script>
+</body>
+</html>
