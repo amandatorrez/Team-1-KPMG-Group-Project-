@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ClearPay | Draft 2</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>
+:root{--navy:#17324d;--blue:#2864a5;--teal:#168c83;--ink:#233244;--muted:#667789;--bg:#f4f7fb;--line:#dce4ec;--white:#fff;--amber:#fff2d6;--red:#fde8e7;--green:#e5f5ee}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+nav{background:var(--navy);color:white;padding:15px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+nav strong{font-size:1.08rem;letter-spacing:.2px}nav a{color:#eaf2fb;text-decoration:none;margin-left:18px;font-size:.93rem}
+.container{width:min(1100px,92%);margin:28px auto}.hero{background:linear-gradient(120deg,#17324d,#2864a5);color:white;padding:34px;border-radius:16px;margin-bottom:22px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.15;margin:0 0 10px}.hero p{max-width:760px;color:#e5eff9;margin:0}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;font-weight:bold;color:#a9d7df}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px rgba(20,45,70,.04)}
+.card h2,.card h3{margin:0 0 10px;color:var(--navy)}h2{font-size:1.25rem}.muted{color:var(--muted)}.metric{font-size:1.8rem;font-weight:bold;color:var(--navy)}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:.78rem;font-weight:bold;background:#e8eef6;color:#31516e}.pill.paid{background:var(--green);color:#176b4a}.pill.pending{background:var(--amber);color:#8a5a00}.pill.overdue{background:var(--red);color:#a33832}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:#52677b;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+button,.button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#e8eef6;color:#23435f}button:focus,input:focus,select:focus{outline:3px solid #9bc4ed;outline-offset:1px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd6e1;border-radius:8px;font:inherit;background:white}label{display:block;font-weight:bold;font-size:.9rem;margin:10px 0 5px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.notice{padding:12px 14px;border-radius:9px;background:#eaf3fb;color:#244b70;margin:12px 0}.success{background:var(--green);color:#176b4a}.warning{background:var(--amber);color:#805400}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.toolbar input{max-width:320px}.toolbar select{max-width:210px}
+footer{padding:24px 5vw;color:#718196;text-align:center;font-size:.85rem}
+.progress{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.step{padding:8px 11px;border-radius:8px;background:#edf1f6;color:#617184;font-size:.84rem}.step.active{background:#dcecff;color:#1d548a;font-weight:bold}
+.small{font-size:.82rem}.hidden{display:none!important}
+@media(max-width:600px){nav a{margin-left:0;margin-right:12px}.hero{padding:25px 20px}th,td{padding:9px 6px;font-size:.82rem}.container{margin:18px auto}}
+</style></head><body><nav><strong>ClearPay | Accounts Payable</strong><div><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav><main class="container"><section class="hero" id="home"><div class="eyebrow">Finance operations workspace</div>
+    <h1>Invoice tracking, without the guesswork.</h1>
+    <p>ClearPay is a sample accounts payable workspace that helps employees submit invoices and helps finance teams review, approve, and prepare payments with accurate, shared information.</p></section><section class="card" id="about"><h2>About the process</h2>
+    <p>Employees and vendors provide invoices; accounts payable staff verify invoice details, route approvals to budget owners, and schedule approved invoices for payment. Managers review invoices charged to their departments.</p>
+    <p class="muted small"><b>Current process weakness:</b> Requests may arrive through separate emails and spreadsheets, making it difficult to see ownership, approval status, missing information, or due dates in one place.</p></section><div class="grid">
+        <div class="card"><div class="muted small">Invoices in sample queue</div><div class="metric" id="totalCount">4</div></div>
+        <div class="card"><div class="muted small">Awaiting approval</div><div class="metric" id="pendingCount">2</div></div>
+        <div class="card"><div class="muted small">Past due</div><div class="metric" id="overdueCount">1</div></div></div>
+        <section class="card"><h2>Submit an invoice</h2><p class="muted small">Required fields help reduce incomplete submissions.</p>
+        <form id="invoiceForm"><div class="form-grid">
+        <div><label for="vendor">Vendor name</label><input id="vendor" required placeholder="e.g., Wasatch Office Co."></div>
+        <div><label for="invno">Invoice number</label><input id="invno" required placeholder="e.g., AP-1050"></div>
+        <div><label for="amount">Amount ($)</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+        <div><label for="due">Due date</label><input id="due" type="date" required></div></div>
+        <button type="submit">Add to review queue</button></form><div id="formMessage" aria-live="polite"></div></section>
+        <section class="card"><h2>Invoice status tracker</h2><div class="toolbar"><input id="search" placeholder="Search vendor or invoice number"><select id="statusFilter"><option value="all">All statuses</option><option>Pending</option><option>Approved</option><option>Paid</option><option>Overdue</option></select></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Invoice</th><th>Vendor</th><th>Amount</th><th>Due date</th><th>Status</th></tr></thead><tbody id="invoiceRows">
+        <tr data-status="Pending"><td>AP-1048</td><td>Northstar Office Supply</td><td>$1,240.00</td><td>2026-11-08</td><td><span class="pill pending">Pending</span></td></tr>
+        <tr data-status="Approved"><td>AP-1045</td><td>Wasatch Facilities</td><td>$890.00</td><td>2026-11-05</td><td><span class="pill">Approved</span></td></tr>
+        <tr data-status="Overdue"><td>AP-1039</td><td>Alpine Print Co.</td><td>$2,150.00</td><td>2026-10-25</td><td><span class="pill overdue">Overdue</span></td></tr>
+        <tr data-status="Paid"><td>AP-1042</td><td>Summit Software</td><td>$480.00</td><td>2026-10-28</td><td><span class="pill paid">Paid</span></td></tr>
+        </tbody></table></div></section>
+        <div class="notice">Process improvement: one standardized intake form captures required details, while a searchable status tracker gives AP staff and managers a shared view of invoice progress.</div>
+        <script>
+        const form=document.getElementById('invoiceForm'), rows=document.getElementById('invoiceRows');
+        form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;
+          const vendor=document.getElementById('vendor').value.trim(), inv=document.getElementById('invno').value.trim(), amount=Number(document.getElementById('amount').value), due=document.getElementById('due').value;
+          if(amount<=0){document.getElementById('formMessage').innerHTML='<div class="notice warning">Enter an amount greater than zero.</div>';return;}
+          if([...rows.querySelectorAll('tr')].some(r=>r.cells[0].textContent.toLowerCase()===inv.toLowerCase())){document.getElementById('formMessage').innerHTML='<div class="notice warning">That invoice number is already in the queue.</div>';return;}
+          const tr=rows.insertRow(0);tr.dataset.status='Pending';tr.innerHTML=`<td>${inv.replace(/[&<>"]/g,'')}</td><td>${vendor.replace(/[&<>"]/g,'')}</td><td>$${amount.toFixed(2)}</td><td>${due}</td><td><span class="pill pending">Pending</span></td>`;
+          document.getElementById('formMessage').innerHTML='<div class="notice success">Invoice added to the local review queue.</div>';form.reset();updateCounts();filterRows();
+        });
+        function filterRows(){const q=document.getElementById('search').value.toLowerCase(),s=document.getElementById('statusFilter').value;[...rows.rows].forEach(r=>r.classList.toggle('hidden',!(r.innerText.toLowerCase().includes(q)&&(s==='all'||r.dataset.status===s))));}
+        function updateCounts(){document.getElementById('totalCount').textContent=rows.rows.length;document.getElementById('pendingCount').textContent=[...rows.rows].filter(r=>r.dataset.status==='Pending').length;document.getElementById('overdueCount').textContent=[...rows.rows].filter(r=>r.dataset.status==='Overdue').length;}
+        document.getElementById('search').addEventListener('input',filterRows);document.getElementById('statusFilter').addEventListener('change',filterRows);
+        </script></main><footer id="contact">ClearPay demonstration • Sample data only • Contact: ap@example.com</footer></body></html>
